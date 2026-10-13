@@ -8,7 +8,9 @@ export default {
   },
   dialect: 'postgresql',
   dbCredentials: {
-    url: process.env.DATABASE_URL || '',
+    // Drizzle Kit needs a direct connection for migrations. The application
+    // continues to use the pooled DATABASE_URL for normal query traffic.
+    url: process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL || '',
   },
   verbose: true,
 } satisfies Config;
