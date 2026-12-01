@@ -19,9 +19,12 @@ const EventManageLayout = async (props: {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-y-6">
+    // Same layout as src/app/events/(directory)/layout.tsx: on phones the header
+    // runs edge to edge and only the content below it gets side padding.
+    // A div, not <main>, because ../../layout.tsx already renders the <main>.
+    <div className="mx-auto mb-5 flex max-w-6xl flex-col gap-y-6 sm:px-4">
       <EventManageHeader slug={slug} eventId={eventId} eventName={event.name} />
-      {props.children}
+      <div className="flex flex-col gap-y-4 max-sm:px-4">{props.children}</div>
     </div>
   );
 };
