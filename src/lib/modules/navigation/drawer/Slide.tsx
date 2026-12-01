@@ -61,7 +61,7 @@ const NewSidebar = ({
         />
         <IconButton
           onClick={() => setOpen(false)}
-          className="absolute top-4 right-4"
+          className="absolute top-4 left-4"
           aria-label="Close menu"
         >
           <CloseIcon />
