@@ -5,7 +5,11 @@ import EditIcon from '@mui/icons-material/Edit';
 import ListAltIcon from '@mui/icons-material/ListAlt';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import PersonAddAltIcon from '@mui/icons-material/PersonAddAlt';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import ListItemText from '@mui/material/ListItemText';
+import MenuItem from '@mui/material/MenuItem';
 import Skeleton from '@mui/material/Skeleton';
+import Link from 'next/link';
 import { LinkButton } from '@/lib/components/LinkButton';
 import PageHeader from '@/lib/components/PageHeader';
 
@@ -43,8 +47,25 @@ export default function EventManageHeader({
           icon: <PersonAddAltIcon />,
         },
       ]}
-      // Let the tab row scroll sideways on phones instead of widening the page
-      slotProps={{ tabs: { variant: 'scrollable', scrollButtons: false } }}
+      // On phones the button below is hidden, so offer its link in the "⋮" menu
+      moreItems={[
+        <MenuItem
+          key="view-listing"
+          component={Link}
+          href={`/events/${eventId}`}
+        >
+          <ListItemIcon>
+            <OpenInNewIcon />
+          </ListItemIcon>
+          <ListItemText>View listing page</ListItemText>
+        </MenuItem>,
+      ]}
+      slotProps={{
+        // Let the tab row scroll sideways on phones instead of widening the page
+        tabs: { variant: 'scrollable', scrollButtons: false },
+        // Only show the "⋮" menu on phones; larger screens have the button
+        moreButton: { className: 'sm:hidden' },
+      }}
     >
       <LinkButton
         href={`/events/${eventId}`}
