@@ -28,7 +28,7 @@ const EditEventPage = async (props: {
   }
 
   // The header is rendered by layout.tsx
-  return <Details mode="edit" club={club} event={event} />;
+  return <Details club={club} event={event} />;
 };
 
 export default EditEventPage;

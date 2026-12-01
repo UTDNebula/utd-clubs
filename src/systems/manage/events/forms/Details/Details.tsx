@@ -1,6 +1,5 @@
 'use client';
 
-import { TZDateMini } from '@date-fns/tz';
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
 import { useStore } from '@tanstack/react-form';
 import { useMutation } from '@tanstack/react-query';
@@ -13,25 +12,15 @@ import { useAppForm } from '@/lib/utils/form';
 import { addVersionToImage } from '@/lib/utils/imageCacheBust';
 import { useUploadToUploadURL } from '@/lib/utils/uploadImage';
 import { type SelectClub } from '@/server/db/models';
-import {
-  createEventFormSchema,
-  editEventFormSchema,
-} from '@/systems/events/create/createEventSchema';
+import { editEventFormSchema } from '@/systems/events/create/createEventSchema';
 import EventCard, { EventCardSkeleton } from '@/systems/events/EventCard';
 import { useTRPC } from '@/trpc/react';
 import { type RouterOutputs } from '@/trpc/shared';
 
-export type DetailsProps =
-  | {
-      mode?: 'create';
-      club: SelectClub;
-      event?: undefined;
-    }
-  | {
-      mode: 'edit';
-      club: SelectClub;
-      event: RouterOutputs['event']['byId'];
-    };
+export type DetailsProps = {
+  club: SelectClub;
+  event: NonNullable<RouterOutputs['event']['byId']>;
+};
 
 interface EventDetails {
   clubId: string;
@@ -43,18 +32,8 @@ interface EventDetails {
   image: File | null;
 }
 
-const Details = ({ mode = 'create', club, event }: DetailsProps) => {
+const Details = ({ club, event }: DetailsProps) => {
   const api = useTRPC();
-  const createMutation = useMutation(
-    api.event.manage.create.mutationOptions({
-      onSuccess: () => {
-        setSnackbar(SnackbarPresets.success('Created event!'));
-      },
-      onError: (error) => {
-        setSnackbar(SnackbarPresets.saveFailedWithMessage(error.message));
-      },
-    }),
-  );
   const updateMutation = useMutation(
     api.event.manage.update.mutationOptions({
       onSuccess: () => {
@@ -69,117 +48,57 @@ const Details = ({ mode = 'create', club, event }: DetailsProps) => {
   const router = useRouter();
 
   const defaultValues = useMemo(() => {
-    if (mode === 'edit' && event) {
-      const defValues: EventDetails = {
-        clubId: event.clubId,
-        name: event.name,
-        location: event.location,
-        description: event.description,
-        startTime: event.startTime,
-        endTime: event.endTime,
-        image: null,
-      };
-
-      return defValues;
-    }
-
-    // New Date only once to prevent call stack exceeded
-    const defaultStartTime = TZDateMini.tz('America/Chicago');
-    defaultStartTime.setHours(defaultStartTime.getHours() + 1);
-    defaultStartTime.setMinutes(0);
-    const defaultEndTime = TZDateMini.tz('America/Chicago');
-    defaultEndTime.setHours(defaultEndTime.getHours() + 2);
-    defaultEndTime.setMinutes(0);
-
     const defValues: EventDetails = {
-      clubId: club.id,
-      name: '',
-      location: '',
-      description: '',
-      startTime: defaultStartTime,
-      endTime: defaultEndTime,
+      clubId: event.clubId,
+      name: event.name,
+      location: event.location,
+      description: event.description,
+      startTime: event.startTime,
+      endTime: event.endTime,
       image: null,
     };
 
     return defValues;
-  }, [mode, event, club.id]);
+  }, [event]);
 
   const form = useAppForm({
     defaultValues,
     onSubmit: async ({ value, formApi }) => {
-      if (mode === 'edit' && event) {
-        // Image
-        let imageUrl = event.image;
-        const iImageIsDirty = !formApi.getFieldMeta('image')?.isDefaultValue;
-        if (iImageIsDirty) {
-          if (value.image === null) {
-            imageUrl = null;
-          } else {
-            const url = await uploadImage.mutateAsync({
-              file: value.image,
-              fileName: `${club.id}-event-${event.id}`,
-            });
-            imageUrl = url ?? null;
-          }
+      // Image
+      let imageUrl = event.image;
+      const iImageIsDirty = !formApi.getFieldMeta('image')?.isDefaultValue;
+      if (iImageIsDirty) {
+        if (value.image === null) {
+          imageUrl = null;
+        } else {
+          const url = await uploadImage.mutateAsync({
+            file: value.image,
+            fileName: `${club.id}-event-${event.id}`,
+          });
+          imageUrl = url ?? null;
         }
-
-        return updateMutation.mutateAsync(
-          {
-            id: event.id,
-            ...value,
-            image: imageUrl,
-          },
-          {
-            onSuccess: () => router.push(`/events/${event.id}`),
-          },
-        );
       }
 
-      // Create
-      return createMutation.mutateAsync(
+      return updateMutation.mutateAsync(
         {
+          id: event.id,
           ...value,
+          image: imageUrl,
         },
         {
-          onSuccess: async (newId) => {
-            // Uplaod image after we have an ID
-            const iImageIsDirty =
-              !formApi.getFieldMeta('image')?.isDefaultValue;
-            if (!iImageIsDirty) {
-              router.push(`/events/${newId}`);
-              return;
-            }
-
-            const url = await uploadImage.mutateAsync({
-              file: value.image,
-              fileName: `${club.id}-event-${newId}`,
-            });
-            const imageUrl = url ?? null;
-            updateMutation.mutate(
-              {
-                id: newId,
-                ...value,
-                image: imageUrl,
-              },
-              {
-                onSuccess: () => {
-                  router.push(`/events/${newId}`);
-                },
-              },
-            );
-          },
+          onSuccess: () => router.push(`/events/${event.id}`),
         },
       );
     },
     validators: {
-      onChange: mode === 'create' ? createEventFormSchema : editEventFormSchema,
+      onChange: editEventFormSchema,
     },
   });
 
   const formValues = useStore(form.store, (state) => state.values);
   const previewUrl = formValues.image
     ? URL.createObjectURL(formValues.image)
-    : (event?.image ?? null);
+    : (event.image ?? null);
 
   return (
     <div className="flex w-full flex-wrap justify-start gap-10">
@@ -199,7 +118,7 @@ const Details = ({ mode = 'create', club, event }: DetailsProps) => {
                   label="Event Image"
                   value={field.state.value}
                   fallbackUrl={
-                    event?.image
+                    event.image
                       ? addVersionToImage(
                           event.image,
                           event.updatedAt.getTime(),
