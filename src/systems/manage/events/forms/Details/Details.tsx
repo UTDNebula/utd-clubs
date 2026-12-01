@@ -79,16 +79,16 @@ const Details = ({ club, event }: DetailsProps) => {
         }
       }
 
-      return updateMutation.mutateAsync(
-        {
-          id: event.id,
-          ...value,
-          image: imageUrl,
-        },
-        {
-          onSuccess: () => router.push(`/events/${event.id}`),
-        },
-      );
+      await updateMutation.mutateAsync({
+        id: event.id,
+        ...value,
+        image: imageUrl,
+      });
+
+      // Stay on this page after saving: make the saved values the form's new
+      // starting point, and re-fetch server data so the header shows any new name
+      formApi.reset(value);
+      router.refresh();
     },
     validators: {
       onChange: editEventFormSchema,
