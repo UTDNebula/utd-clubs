@@ -12,10 +12,10 @@ import { useAppForm } from '@/lib/utils/form';
 import { addVersionToImage } from '@/lib/utils/imageCacheBust';
 import { useUploadToUploadURL } from '@/lib/utils/uploadImage';
 import { type SelectClub } from '@/server/db/models';
-import { editEventFormSchema } from '@/systems/events/create/createEventSchema';
 import EventCard, { EventCardSkeleton } from '@/systems/events/EventCard';
 import { useTRPC } from '@/trpc/react';
 import { type RouterOutputs } from '@/trpc/shared';
+import { editEventFormSchema } from './schema';
 
 export type DetailsProps = {
   club: SelectClub;
