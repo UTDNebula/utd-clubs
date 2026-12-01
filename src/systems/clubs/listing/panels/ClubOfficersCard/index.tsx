@@ -34,10 +34,17 @@ export default function ClubOfficersCard({
       const officerTop = officerContainer.getBoundingClientRect().top;
 
       // The height of the officer card at start should be the distance between officer's top and the right side's bottom
-      const targetHeight = rightBottom - officerTop; // will be negative in mobile -> sets truncation to true, but maxHeight is default 300px
-      const contentHeight = contentRef.current.scrollHeight + 80; // height of the full officer card + padding/header space
-      setMaxHeight(Math.max(targetHeight, 230)); // at least 230px to show 2 officers
-      setNeedsTruncation(contentHeight > targetHeight && officers.length > 0); // if no officers, no truncation -- just show error text
+      const targetHeight = rightBottom - officerTop;
+      // Include the card heading and padding in the content height.
+      const contentHeight = contentRef.current.scrollHeight + 80;
+      const collapsedHeight = Math.max(targetHeight, 230);
+      setMaxHeight(collapsedHeight);
+      // Only show the toggle when there's another officer to reveal.
+      setNeedsTruncation(
+        officers.length > 3 &&
+          targetHeight > 0 &&
+          contentHeight > collapsedHeight,
+      );
     };
 
     updateHeight(); // initial measure
