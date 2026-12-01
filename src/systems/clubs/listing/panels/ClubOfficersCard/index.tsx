@@ -39,7 +39,11 @@ export default function ClubOfficersCard({
       const collapsedHeight = Math.max(targetHeight, 230); // at least 230px to show 2 officers
       setMaxHeight(collapsedHeight);
       // Only show the toggle when there's another officer to reveal.
-      setNeedsTruncation(officers.length > 3 && targetHeight > 0 && contentHeight > collapsedHeight,);
+      setNeedsTruncation(
+        officers.length > 3 &&
+          targetHeight > 0 &&
+          contentHeight > collapsedHeight,
+      );
     };
 
     updateHeight(); // initial measure
