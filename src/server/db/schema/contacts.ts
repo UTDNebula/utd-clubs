@@ -18,6 +18,9 @@ export const platformEnum = pgEnum('platform', [
   'youtube',
   'twitch',
   'linkedIn',
+  'groupme',
+  'reddit',
+  'linktree',
   'other',
 ]);
 
@@ -48,6 +51,9 @@ export const startContacts: Array<(typeof platformEnum.enumValues)[number]> = [
   'youtube',
   'twitch',
   'linkedIn',
+  'groupme',
+  'reddit',
+  'linktree',
   'other',
 ];
 
@@ -63,5 +69,8 @@ export const contactNames: {
   youtube: 'YouTube',
   twitch: 'Twitch',
   linkedIn: 'LinkedIn',
+  groupme: 'GroupMe',
+  reddit: 'Reddit',
+  linktree: 'Linktree',
   other: 'Other',
 };

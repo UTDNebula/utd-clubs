@@ -253,6 +253,13 @@
       "when": 1790283795233,
       "tag": "20260924210315_tiresome_dreaming_celestial",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1796256522373,
+      "tag": "20261203000842_rainy_chronomancer",
+      "breakpoints": true
     }
   ]
 }

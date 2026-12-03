@@ -3,6 +3,7 @@ import FacebookIcon from '@mui/icons-material/Facebook';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import LinkIcon from '@mui/icons-material/Link';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
+import RedditIcon from '@mui/icons-material/Reddit';
 import WebIcon from '@mui/icons-material/Web';
 import XIcon from '@mui/icons-material/X';
 import YouTubeIcon from '@mui/icons-material/YouTube';
@@ -39,6 +40,33 @@ export const Twitch = ({ className }: IconProps) => {
     </SvgIcon>
   );
 };
+export const Linktree = ({ className }: IconProps) => {
+  return (
+    <SvgIcon className={className ?? ''}>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+      >
+        <path d="m13.73635 5.85251 4.00467 -4.11665 2.3248 2.3808 -4.20064 4.00466h5.9085v3.30473h-5.9365l4.22865 4.10766 -2.3248 2.3338L12.0005 12.099l-5.74052 5.76852 -2.3248 -2.3248 4.22864 -4.10766h-5.9375V8.12132h5.9085L3.93417 4.11666l2.3248 -2.3808 4.00468 4.11665V0h3.4727zm-3.4727 10.30614h3.4727V24h-3.4727z" />
+      </svg>
+    </SvgIcon>
+  );
+};
+
+export const GroupMe = ({ className }: IconProps) => {
+  return (
+    <SvgIcon className={className ?? ''}>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+      >
+        <path d="M11.1597 6.57419H12.8398V8.16898H11.1597V6.57419ZM18.1997 0H5.80011C3.14898 0 1 2.03979 1 4.55577V16.3243C1 18.8402 3.14898 20.88 5.80011 20.88H9.92715L11.9786 24L14.0306 20.88H18.1997C20.8506 20.88 23 18.8402 23 16.3243V4.55574C23 2.03976 20.8506 0 18.1997 0ZM7.56833 8.16895H9.34755V6.57416H7.56833V4.85447H9.34755V3.16587H11.1597V4.85447H12.8398V3.16587H14.6519V4.85447H16.4308V6.57416H14.6519V8.16895H16.4308V9.88852H14.6519V11.5772H12.8398V9.88852H11.1597V11.5772H9.34755V9.88852H7.56833V8.16895ZM20.3122 13.4321C20.3122 13.4321 17.9202 17.708 12.2406 17.708C12.1619 17.708 12.0843 17.707 12.007 17.7057C11.9299 17.707 11.8522 17.708 11.7737 17.708C6.09416 17.708 3.70211 13.4321 3.70211 13.4321C3.70211 13.4321 3.54729 13.1536 3.54729 12.8534C3.53754 12.6368 3.64915 12.3263 3.9421 12.1433C4.105 12.0417 4.259 11.9914 4.40179 11.9757C5.08566 11.9069 5.48202 12.3295 5.80794 12.8121C6.16788 13.3447 8.24445 15.678 12.007 15.7672C15.7698 15.678 17.8464 13.3447 18.2063 12.8121C18.5322 12.3295 18.9429 11.9062 19.6125 11.9757C19.7553 11.9914 19.9094 12.0417 20.0722 12.1433C20.3652 12.3263 20.4792 12.5839 20.469 12.8532C20.446 13.2494 20.3122 13.4321 20.3122 13.4321Z" />
+      </svg>
+    </SvgIcon>
+  );
+};
 
 const discordStyling =
   'text-[#5865f2] transition-colors group-hover:text-[#5865f2]/80';
@@ -54,6 +82,12 @@ const twitchStyling =
   'text-[#9146ff] transition-colors group-hover:text-[#9146ff]/80';
 const linkedInStyling =
   'text-[#0a66c2] transition-colors group-hover:text-[#0a66c2]/80';
+const redditStyling =
+  'text-[#ff4500] transition-colors group-hover:text-[#ff4500]/80';
+const groupmeStyling =
+  'text-[#00aff0] transition-colors group-hover:text-[#00aff0]/80';
+const linktreeStyling =
+  'text-[#43e55e] transition-colors group-hover:text-[#43e55e]/80';
 
 const genericStyling =
   'text-slate-600 dark:text-slate-400 transition-colors group-hover:text-slate-600/80 dark:group-hover:text-slate-400/80';
@@ -68,5 +102,8 @@ export const logo = {
   youtube: <YouTubeIcon className={youtubeStyling} />,
   twitch: <Twitch className={twitchStyling} />,
   linkedIn: <LinkedInIcon className={linkedInStyling} />,
+  groupme: <GroupMe className={groupmeStyling} />,
+  linktree: <Linktree className={linktreeStyling} />,
+  reddit: <RedditIcon className={redditStyling} />,
   other: <LinkIcon className={genericStyling} />,
 };
