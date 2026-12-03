@@ -53,6 +53,20 @@ function contactDisplay(contact: SelectContact) {
       );
     case 'linkedIn':
       return contactNames[contact.platform];
+    case 'groupme':
+      return contactNames[contact.platform];
+    case 'linktree':
+      return contact.url.indexOf('linktr.ee/') >= 0
+        ? contact.url
+            .split('linktr.ee/')[1]!
+            .replace(/\/+$/, '')
+            .split(/[/?#]/)[0]
+        : contactNames[contact.platform];
+    case 'reddit':
+      return contact.url.indexOf('/r/') >= 0
+        ? 'r/' +
+            contact.url.split('/r/')[1]!.replace(/\/+$/, '').split(/[/?#]/)[0]
+        : contactNames[contact.platform];
     case 'other':
       return contactNames[contact.platform];
     default:
