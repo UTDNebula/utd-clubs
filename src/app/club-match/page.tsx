@@ -6,7 +6,7 @@ import { eq } from 'drizzle-orm';
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import Link from 'next/link';
-import { BaseCard } from '@nebula-library/components/BaseCard';
+import BaseCard from '@nebula-library/components/BaseCard';
 import Header from '@/lib/modules/navigation/header';
 import { auth } from '@/server/auth';
 import { db } from '@/server/db';

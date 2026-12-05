@@ -80,4 +80,4 @@ Please include details about what issue you are addressing with the pull request
 
 When working in the `src/nebula-library` folder, you are working in a shared component library that is part of a nested Git repository.
 
-To contribute to this folder, see the [Nebula Library documentation](./docs/nebula-library.md)
+To contribute to this folder, see the [Nebula Library documentation](./src/nebula-library/docs/Contributing.md)
