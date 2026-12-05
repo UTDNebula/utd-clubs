@@ -54,5 +54,7 @@ Pull your changes from the library and push them to Clubs. Then make a regular P
 
 ```bash
 git submodule update --recursive --remote
+git add .
+git commit -m "Update nebula-library"
 git push
 ```
