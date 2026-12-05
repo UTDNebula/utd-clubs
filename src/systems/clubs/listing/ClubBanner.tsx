@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { BaseCard } from '@nebula-library/components/BaseCard';
+import BaseCard from '@nebula-library/components/BaseCard';
 import { addVersionToImage } from '@/lib/utils/imageCacheBust';
 import type { SelectClub } from '@/server/db/models';
 

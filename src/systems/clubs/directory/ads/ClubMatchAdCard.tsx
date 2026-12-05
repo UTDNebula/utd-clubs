@@ -2,7 +2,7 @@
 
 import Button from '@mui/material/Button';
 import Link from 'next/link';
-import { BaseCard } from '@nebula-library/components/BaseCard';
+import BaseCard from '@nebula-library/components/BaseCard';
 import { Binoculars } from '@/lib/icons/OtherIcons';
 import StartClubMatchButton from '@/systems/clubs/match/StartClubMatchButton';
 

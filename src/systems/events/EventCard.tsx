@@ -11,7 +11,7 @@ import {
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
-import { BaseCard } from '@nebula-library/components/BaseCard';
+import BaseCard from '@nebula-library/components/BaseCard';
 import { addVersionToImage } from '@/lib/utils/imageCacheBust';
 import { type RouterOutputs } from '@/trpc/shared';
 import ClientEventTime from './ClientEventTime';

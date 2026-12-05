@@ -23,7 +23,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { BaseCard } from '@nebula-library/components/BaseCard';
+import BaseCard from '@nebula-library/components/BaseCard';
 import Panel from '@nebula-library/components/Panel';
 import { TanstackSubscribe } from '@/lib/components/Subscribe';
 import { useAppForm, useFormContext } from '@/lib/utils/form';
