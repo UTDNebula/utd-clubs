@@ -57,6 +57,9 @@ export const platformEnum = z.enum([
   'instagram',
   'website',
   'linkedIn',
+  'groupme',
+  'reddit',
+  'linktree',
   'other',
 ]);
 export type Platforms = z.infer<typeof platformEnum>;
