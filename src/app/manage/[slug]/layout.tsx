@@ -37,7 +37,8 @@ const Layout = async ({
   return (
     <>
       <Header itemVisibility={{ search: false }} />
-      <main className="p-4">{children}</main>
+      {/* Padding lives in (club)/layout.tsx and event/[eventId]/layout.tsx */}
+      <main>{children}</main>
     </>
   );
 };
