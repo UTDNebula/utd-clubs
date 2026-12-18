@@ -6,7 +6,9 @@ import { type RouterOutputs } from '@/trpc/shared';
 import EventCountdownCard from './panels/EventCountdownCard';
 import EventDescriptionCard from './panels/EventDescriptionCard';
 import EventDetailsCard from './panels/EventDetailsCard';
-import EventHostClubCard from './panels/EventHostClubCard';
+import EventHostClubCard, {
+  EventCoHostClubCard,
+} from './panels/EventHostClubCard';
 
 const EventBody = async ({
   event,
@@ -46,6 +48,7 @@ const EventBody = async ({
           endTime={event.endTime}
         />
         <EventHostClubCard id="host" club={event.club} />
+        <EventCoHostClubCard id="co-hosts" coHosts={event.coHosts} />
         <EventDetailsCard id="details" event={event} />
         <ClubContactCard id="contact" club={event.club} />
         <div className="block md:hidden">{clubUpcomingEventsCard}</div>
