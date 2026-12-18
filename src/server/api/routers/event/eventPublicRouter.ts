@@ -522,15 +522,22 @@ const eventPublicRouter = createTRPCRouter({
                 userId: true, // Only fetch the ID to keep the payload small
               },
             },
+            coHosts: {
+              with: { club: true },
+            },
           },
         });
 
         if (!byId) return null;
 
-        const { userMetadataToEvents, ...eventData } = byId; // eventData doesn't have userMetadataToEvents field
+        const { userMetadataToEvents, ...eventData } = byId;
+        const coHosts = (
+          byId as typeof byId & { coHosts: { club: typeof byId.club }[] }
+        ).coHosts;
         return {
           ...eventData,
           numParticipants: userMetadataToEvents.length,
+          coHosts: coHosts.map((c) => c.club),
         };
       } catch (e) {
         console.error(e);

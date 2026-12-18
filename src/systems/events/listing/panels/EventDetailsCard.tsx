@@ -5,9 +5,14 @@ import { RouterOutputs } from '@/trpc/shared';
 
 type EventDetailsCardProps = {
   event: NonNullable<RouterOutputs['event']['getListingInfo']>;
+  cohosts?: NonNullable<RouterOutputs['event']['getListingInfo']>['coHosts'];
   id?: string;
 };
-export default function EventDetailsCard({ event, id }: EventDetailsCardProps) {
+export default function EventDetailsCard({
+  cohosts,
+  event,
+  id,
+}: EventDetailsCardProps) {
   const items = [];
 
   if (event.numParticipants !== 0) {
