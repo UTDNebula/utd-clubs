@@ -9,6 +9,14 @@ import {
 } from 'vitest';
 import { schema } from '@/server/db';
 
+export class OutsideTransactionalTestContextError extends Error {
+  constructor(prop: string) {
+    super(
+      `Refusing to access database (via \`db.${String(prop)}\`) outside of a transactional test context.\nThis is done to avoid permanent writes to your database branch.\nIn your tests, please wrap code that requires the database in \`withDb\``,
+    );
+  }
+}
+
 type DatabaseSchema = typeof schema;
 type DrizzleDatabaseInstance = NeonDatabase<DatabaseSchema> & {
   $client: Pool;
@@ -59,9 +67,7 @@ function createDbProxy<T extends object>(target: T): T {
           return typeof value === 'function' ? value.bind(targetObject) : value;
         }
 
-        throw new Error(
-          `Refusing to access database (via \`db.${String(prop)}\`) outside of a transactional test context.\nThis is done to avoid permanent writes to your database branch.\nIn your tests, please wrap code that requires the database in \`withDb\``,
-        );
+        throw new OutsideTransactionalTestContextError(prop);
       }
 
       const value = Reflect.get(activeTransaction, prop, receiver);
@@ -200,13 +206,21 @@ export function wrapWithSharedDb() {
 /**
  * Use in place of a regular {@linkcode test} for tests that need to interact with the database
  */
-export const testWithDb = baseTest.extend<{ setup: void }>({
-  setup: [
+export const testWithDb = baseTest.extend<{ _useDB: boolean }>({
+  _useDB: [
     async ({}, use) => {
-      await withDb(use);
+      await use(true);
     },
     { auto: true },
   ],
+});
+
+testWithDb.aroundEach(async (runTest, { _useDB }) => {
+  if (_useDB) {
+    await withDb(runTest);
+  } else {
+    await runTest();
+  }
 });
 
 /**

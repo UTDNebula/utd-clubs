@@ -17,7 +17,7 @@ describe('CRUD a club in database', () => {
 
   test('Create club', async () => {
     const returned = await db.insert(club).values(testClub).returning();
-    expect(returned.length === 1);
+    expect(returned).toHaveLength(1);
     const first = returned[0];
     expect(first?.name).toEqual(testClub.name);
   });
@@ -27,7 +27,7 @@ describe('CRUD a club in database', () => {
       .delete(club)
       .where(eq(club.slug, testClub.slug))
       .returning();
-    expect(returned.length === 1);
+    expect(returned).toHaveLength(1);
     const first = returned[0];
     expect(first?.name).toEqual(testClub.name);
   });

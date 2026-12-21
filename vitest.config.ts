@@ -1,8 +1,6 @@
+import 'dotenv/config';
 import path from 'path';
-import dotenv from 'dotenv';
 import { defineConfig } from 'vitest/config';
-
-dotenv.config();
 
 if (process.env.TEST_DATABASE_URL) {
   process.env.DATABASE_URL = process.env.TEST_DATABASE_URL;
