@@ -1,0 +1,1 @@
+ALTER TABLE "club" ADD COLUMN "categories" text[] DEFAULT '{}'::text[] NOT NULL;
