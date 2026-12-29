@@ -126,6 +126,7 @@ export const ClubTags = (props: ClubTagsProps) => {
     >
       {/* Render all tags invisibly first to measure, then only the tags that fit visibly */}
       {(isReady ? visibleTags : props.tags).map((tag) => (
+        //tag click handler
         <div key={tag} className="flex">
           <Tooltip title="View clubs with this tag" disableInteractive>
             <TagChip
