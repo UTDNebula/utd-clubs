@@ -1,6 +1,6 @@
 'use client';
 
-import { ListItemText, Menu, MenuItem } from '@mui/material';
+import { ListItemText, Menu, MenuItem, Tooltip } from '@mui/material';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { TagChip } from '@/lib/components/TagChip';
 
@@ -30,6 +30,10 @@ export const ClubTags = (props: ClubTagsProps) => {
 
   const handleMenuClose = () => {
     setAnchorEl(null);
+  };
+
+  const handleTagClick = (tag: string) => {
+    window.location.assign(`/?tags=${encodeURIComponent(tag)}`);
   };
 
   useLayoutEffect(() => {
@@ -122,8 +126,16 @@ export const ClubTags = (props: ClubTagsProps) => {
     >
       {/* Render all tags invisibly first to measure, then only the tags that fit visibly */}
       {(isReady ? visibleTags : props.tags).map((tag) => (
+        //tag click handler
         <div key={tag} className="flex">
-          <TagChip tag={tag} size={props.size} />
+          <Tooltip title="View clubs with this tag" disableInteractive>
+            <TagChip
+              tag={tag}
+              size={props.size}
+              onClick={() => handleTagClick(tag)}
+              className="!cursor-pointer"
+            />
+          </Tooltip>
         </div>
       ))}
 
@@ -144,7 +156,7 @@ export const ClubTags = (props: ClubTagsProps) => {
               }}
             >
               {overflowTags.map((tag) => (
-                <MenuItem key={tag} onClick={handleMenuClose}>
+                <MenuItem key={tag} onClick={() => handleTagClick(tag)}>
                   <ListItemText primary={tag} />
                 </MenuItem>
               ))}
